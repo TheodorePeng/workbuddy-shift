@@ -174,7 +174,8 @@ jobs:
     name: Build macOS arm64 DMG and publish Release
     needs: check
     if: needs.check.outputs.should_build == 'true'
-    runs-on: macos-latest
+    # 固定 macOS 15 arm64 标准 runner（macos-latest 当前指向 macOS 26 arm64，容量排队超时）
+    runs-on: macos-15
     permissions:
       contents: write
     env:
